@@ -381,3 +381,39 @@ insert into EXEMPLAR_EQUIP (ID_EQUIPAMENTOS, STATUS_EQUIPAMENTO) values (1, 1);
 
 --Criando delete multiplo--
 --delete from DIETA where Data_fim < '2026-01-31';--
+
+-- 1. Consulta simples com projeção de colunas específicas e filtro por WHERE
+SELECT Nome, Email, Telefone
+FROM ALUNO
+WHERE Nome = 'João Silva';
+-- 2. Consulta com ordenação ORDER BY e filtro composto AND/OR
+SELECT Nome, Valor_Hora_Aula, Email
+FROM PROFESSOR
+WHERE Valor_Hora_Aula >= 55.00 
+   OR Horario_de_Entrada <= '09:00:00'
+ORDER BY Valor_Hora_Aula DESC;
+-- 3. Consulta com junção entre tabelas INNER JOIN
+SELECT 
+    A.Nome AS Nome_Aluno,
+    P.Nome AS Nome_Professor,
+    AP.Modalidade
+FROM ALUNO A
+INNER JOIN ALUNO_PROFESSOR AP
+    ON A.N_de_matricula = AP.N_de_matricula
+INNER JOIN PROFESSOR P
+    ON AP.CREF = P.CREF;
+-- 4. Consulta com função de agregação e agrupamento GROUP BY
+SELECT 
+    Sexo,
+    COUNT(*) AS Quantidade_Alunos,
+    AVG(Peso) AS Media_Peso
+FROM HISTORICO_ALUNO
+GROUP BY Sexo;
+-- 5. Consulta com subconsulta dentro do WHERE
+SELECT Nome, Email
+FROM ALUNO
+WHERE N_de_matricula IN (
+    SELECT N_de_matricula
+    FROM ALUNO_MENSALIDADE
+    WHERE Valor > 300.00
+);
